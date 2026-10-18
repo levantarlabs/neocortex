@@ -2,7 +2,7 @@
 
 Levantar GTM cortex — company knowledge, lead pipeline, and voice desk in **one** Cloudflare Python Worker.
 
-Replaces Scout (`lead-gen`), Atlas (`levantar-atlas`), and the Sales Agent Worker (`sales-agent`). The LiveKit voice agent stays a separate process under `voice/` (not yet ported).
+Replaces Scout (`lead-gen`), Atlas (`levantar-atlas`), and the Sales Agent Worker (`sales-agent`). The LiveKit voice agent lives in [`voice/`](voice/) and talks to this Worker over `/internal/*`.
 
 ## Stack
 
@@ -15,8 +15,8 @@ Replaces Scout (`lead-gen`), Atlas (`levantar-atlas`), and the Sales Agent Worke
 | Files | R2 (`levantar-atlas-knowledge`) |
 | Vectors | Vectorize (`levantar-atlas-index`, 1024-d cosine) |
 | AI | Workers AI + free/cheap LLM router |
-| SPA | React + Vite (placeholder today, real build in Phase 4) |
-| Voice | LiveKit Cloud agent (separate deploy, not yet ported) |
+| SPA | React 19 + Vite + Tailwind (Phase 4 dashboard in `web/`) |
+| Voice | LiveKit Cloud agent in `voice/` (`WORKER_URL` → this Worker) |
 
 Production: `https://cortex.levantarlabs.com` — also reachable at `https://neocortex.ittiworker.workers.dev` (same single Worker; CI/smoke always target the `workers.dev` URL, since the custom domain inherits the `levantarlabs.com` zone's bot/WAF settings and managed-challenges datacenter IPs like GitHub Actions runners).
 
@@ -103,6 +103,24 @@ those checks skip cleanly):
 SEED_ADMIN_EMAIL=... SEED_ADMIN_PASSWORD=... \
   BASE_URL=https://neocortex.ittiworker.workers.dev bash scripts/smoke.sh
 ```
+
+## Voice agent (LiveKit)
+
+Python agent lives in [`voice/`](voice/). It authenticates with `AGENT_API_TOKEN` and calls `/internal/*` on this Worker. Set:
+
+```text
+WORKER_URL=https://neocortex.ittiworker.workers.dev
+```
+
+(Prefer workers.dev over `cortex.levantarlabs.com` so zone WAF does not challenge the agent.)
+
+```bash
+cd voice
+cp .env.secrets.example .env.secrets   # fill values; never commit
+lk agent deploy --secrets-file .env.secrets
+```
+
+Details: [`voice/README.md`](voice/README.md).
 
 ## Known upstream quirks
 
