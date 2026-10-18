@@ -24,7 +24,7 @@ from typing import Any
 
 import pytest
 
-from conftest import FakeD1, FakeRawD1Binding, _new_sqlite_conn
+from scout_fakes import FakeD1, FakeRawD1Binding, _new_sqlite_conn
 import levantar.scout.research as research_module
 from levantar.db.repos.businesses import BusinessesRepo
 from levantar.db.repos.business_sources import BusinessSourcesRepo

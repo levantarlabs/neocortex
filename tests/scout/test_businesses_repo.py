@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import pytest
 
-from conftest import FakeD1
+from scout_fakes import FakeD1
 from levantar.db.repos.businesses import BusinessesRepo
 from levantar.db.repos.campaigns import CampaignsRepo
 from levantar.db.repos.campaign_leads import CampaignLeadsRepo

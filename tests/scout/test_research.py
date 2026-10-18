@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import pytest
 
-from conftest import FakeD1, FakeRawD1Binding, _new_sqlite_conn
+from scout_fakes import FakeD1, FakeRawD1Binding, _new_sqlite_conn
 from levantar.db.repos.business_research import BusinessResearchRepo
 from levantar.db.repos.businesses import BusinessesRepo
 from levantar.db.repos.campaign_leads import CampaignLeadsRepo
@@ -97,6 +97,21 @@ def _patch_research_internals(monkeypatch):
         research_module, "compute_deterministic_scores", _fake_compute_deterministic_scores
     )
     monkeypatch.setattr(research_module, "should_analyze_with_ai", _fake_should_analyze_with_ai)
+
+    # Phase 2b side effects are best-effort inline; stub them so research
+    # tests stay focused on research.py's own orchestration (not AI/enrich).
+    async def _noop_analysis(env, business_id, force=False):
+        return {"ok": True, "stubbed": True}
+
+    async def _noop_enrichment(env, business_id, force=False):
+        return {"ok": True, "stubbed": True}
+
+    monkeypatch.setattr(
+        "levantar.scout.analysis.run_business_analysis", _noop_analysis
+    )
+    monkeypatch.setattr(
+        "levantar.scout.enrichment_service.run_business_enrichment", _noop_enrichment
+    )
 
 
 @pytest.mark.asyncio
