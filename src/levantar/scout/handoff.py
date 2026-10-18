@@ -17,6 +17,7 @@ from levantar.db.repos.businesses import BusinessesRepo
 from levantar.db.repos.call_tasks import CallTasksRepo
 from levantar.db.repos.contacts import ContactsRepo
 from levantar.db.repos.lead_dossiers import LeadDossiersRepo
+from levantar.db.repos.profiles import ProfilesRepo
 
 
 def _contact_phone(contacts: list[dict[str, Any]], dossier: dict[str, Any] | None) -> str:
@@ -114,8 +115,14 @@ async def handoff_to_voice(
         getattr(env, "SALES_AGENT_COMPANY_PROFILE_ID", "") or ""
     ).strip()
     if not profile_id:
+        # Desk handoff often omits the id; use the oldest knowledge profile.
+        profiles = await ProfilesRepo(db).list()
+        if profiles:
+            profile_id = str(profiles[0].get("id") or "").strip()
+    if not profile_id:
         raise ValueError(
-            "company_profile_id (or SALES_AGENT_COMPANY_PROFILE_ID) required"
+            "company_profile_id required — create a knowledge profile or set "
+            "SALES_AGENT_COMPANY_PROFILE_ID"
         )
 
     resolved_lead = str(lead_name or "").strip() or _contact_name(contacts, dossier)
