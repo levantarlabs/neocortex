@@ -50,6 +50,9 @@ def _route_modules():
     from levantar.scout.icp_routes import handle as handle_icp_import
     from levantar.scout.insights_routes import handle as handle_insights
     from levantar.scout.routes import handle as handle_scout
+    from levantar.voice.internal_routes import handle as handle_voice_internal
+    from levantar.voice.webhook_routes import handle as handle_voice_webhooks
+    from levantar.voice.routes import handle as handle_voice
 
     return (
         handle_auth,
@@ -60,6 +63,9 @@ def _route_modules():
         handle_icp_import,
         handle_insights,
         handle_scout,
+        handle_voice_internal,
+        handle_voice_webhooks,
+        handle_voice,
     )
 
 
