@@ -18,7 +18,7 @@ Replaces Scout (`lead-gen`), Atlas (`levantar-atlas`), and the Sales Agent Worke
 | SPA | React + Vite (placeholder today, real build in Phase 4) |
 | Voice | LiveKit Cloud agent (separate deploy, not yet ported) |
 
-Production: `https://cortex.levantarlabs.com` (DNS not cut over yet — live today at `https://neocortex.ittiworker.workers.dev`).
+Production: `https://cortex.levantarlabs.com` — also reachable at `https://neocortex.ittiworker.workers.dev` (same single Worker; CI/smoke always target the `workers.dev` URL, since the custom domain inherits the `levantarlabs.com` zone's bot/WAF settings and managed-challenges datacenter IPs like GitHub Actions runners).
 
 ### Why not FastAPI/ASGI?
 
