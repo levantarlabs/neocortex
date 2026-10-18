@@ -15,6 +15,7 @@ Replaces Scout (`lead-gen`), Atlas (`levantar-atlas`), and the Sales Agent Worke
 | Files | R2 (`levantar-atlas-knowledge`) |
 | Vectors | Vectorize (`levantar-atlas-index`, 1024-d cosine) |
 | AI | OpenRouter (chat) + Workers AI (embeddings / fallback) |
+| Observability | Workers Logs + Traces at 100% sample (`observability.traces.enabled`) |
 | SPA | React 19 + Vite + Tailwind (Phase 4 dashboard in `web/`) |
 | Voice | LiveKit Cloud agent in `voice/` (`WORKER_URL` → this Worker) |
 
