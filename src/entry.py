@@ -45,8 +45,16 @@ def _route_modules():
     from levantar.jobs.routes import handle as handle_jobs
     from levantar.knowledge.routes import handle as handle_knowledge
     from levantar.knowledge.search_routes import handle as handle_knowledge_search
+    from levantar.scout.routes import handle as handle_scout
 
-    return (handle_auth, handle_llm, handle_jobs, handle_knowledge, handle_knowledge_search)
+    return (
+        handle_auth,
+        handle_llm,
+        handle_jobs,
+        handle_knowledge,
+        handle_knowledge_search,
+        handle_scout,
+    )
 
 
 def _path_of(request) -> str:
@@ -157,3 +165,34 @@ class KnowledgeIndexWorkflow(WorkflowEntrypoint):
             return {"ok": True, "document_id": document_id}
 
         return await process()
+
+
+class DiscoveryWorkflow(WorkflowEntrypoint):
+    async def run(self, event, step):
+        campaign_id = event.payload["campaign_id"]
+        job_id = event.payload["job_id"]
+        max_results = event.payload.get("max_results", 0)
+
+        @step.do("run-discovery")
+        async def run_discovery():
+            from levantar.scout.discovery import run_campaign_discovery
+
+            return await run_campaign_discovery(
+                self.env, campaign_id, job_id, max_results
+            )
+
+        return await run_discovery()
+
+
+class ResearchWorkflow(WorkflowEntrypoint):
+    async def run(self, event, step):
+        business_id = event.payload["business_id"]
+        force = event.payload.get("force", False)
+
+        @step.do("run-research")
+        async def run_research():
+            from levantar.scout.research import run_business_research
+
+            return await run_business_research(self.env, business_id, force)
+
+        return await run_research()
