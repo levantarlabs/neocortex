@@ -12,6 +12,18 @@
     {
       "pattern": "cortex.levantarlabs.com",
       "custom_domain": true
+    },
+    {
+      "pattern": "scout.levantarlabs.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "atlas.levantarlabs.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "salesagent.levantarlabs.com",
+      "custom_domain": true
     }
   ],
   "d1_databases": [
