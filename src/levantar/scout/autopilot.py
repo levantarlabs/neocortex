@@ -15,6 +15,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any
 
+from levantar.auth.middleware import purge_expired_demo_users
 from levantar.db.d1 import D1
 from levantar.db.repos.campaigns import CampaignsRepo
 from levantar.db.repos.jobs import JobsRepo
@@ -25,6 +26,7 @@ _ENRICHABLE_LIFECYCLES = frozenset({"qualified", "contact_found", "analyzing"})
 async def run_autopilot(env: Any) -> dict[str, Any]:
     """Run one autopilot tick. Returns an `AutopilotReport` dict (snake_case)."""
     db = D1(env.DB)
+    await purge_expired_demo_users(db)
     campaigns_repo = CampaignsRepo(db)
     jobs_repo = JobsRepo(db)
 
